@@ -1,0 +1,31 @@
+# Disable directory listings and server-side content negotiation.
+Options -Indexes -MultiViews
+
+# Do not expose hidden files or repository / environment metadata.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/)(?:\.git|\.github|vendor|storage|tests)(?:/|$) - [F,L,NC]
+</IfModule>
+
+# Block common secrets, source manifests, logs, backups and database dumps.
+<FilesMatch "(?i)(^\.env(?:\..*)?$|^\.htaccess$|^\.htpasswd$|^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|phpunit\.xml(?:\.dist)?|README(?:\..*)?|CHANGELOG(?:\..*)?|LICENSE(?:\..*)?)$|\.(?:ini|log|sql|sqlite|bak|backup|old|orig|save|swp|dist|pem|key|crt)$)">
+  Require all denied
+</FilesMatch>
+
+# Prevent direct access to common private/configuration filenames.
+<FilesMatch "(?i)^(?:config|settings|secrets|credentials|\.gitignore)(?:\.[^.]*)?$">
+  Require all denied
+</FilesMatch>
+
+# Security headers. Keep CSP compatible with a static, self-hosted landing page.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# Do not advertise the server version.
+ServerSignature Off
