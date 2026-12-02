@@ -1,11 +1,16 @@
+# Serve the developer landing page before any legacy PHP index.
+DirectoryIndex disabled
+DirectoryIndex index.html index.php
+
 # Disable directory listings and server-side content negotiation.
 Options -Indexes -MultiViews
 
 # Do not expose hidden files or repository / environment metadata.
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/[A-Za-z0-9_-]+$
 RewriteRule (^|/)\. - [F,L]
-RewriteRule (^|/)(?:\.git|\.github|vendor|storage|tests)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)(?:\.git|\.github|vendor|storage|tests|config|private)(?:/|$) - [F,L,NC]
 </IfModule>
 
 # Block common secrets, source manifests, logs, backups and database dumps.
