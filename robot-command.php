@@ -103,6 +103,7 @@ if ($method === 'GET') {
         'led' => $state['led'],
         'updated_at' => $state['updated_at'],
         'last_seen' => $state['last_seen'],
+        'timestamp' => $state['updated_at'] ?? gmdate('c'),
         'server_time' => gmdate('c'),
     ]);
 }
@@ -141,6 +142,7 @@ if ($method === 'POST') {
         'device' => ROBOT_DEVICE_ID,
         'led' => $state['led'],
         'updated_at' => $state['updated_at'],
+        'timestamp' => $state['updated_at'],
     ]);
 }
 
