@@ -1,56 +1,15 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101016">
-<meta name="description" content="درگاه رسمی توسعه‌دهندگان و سرویس‌های API مجیک">
-<title>Magics API — زیرساخت هوشمند مجیک</title>
-<style>
-:root{color-scheme:dark;--bg:#0b0b10;--panel:#14141d;--line:rgba(255,255,255,.09);--text:#f7f5ff;--muted:#aaa6bb;--violet:#a78bfa;--cyan:#67e8f9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 8%,rgba(124,58,237,.22),transparent 34%),radial-gradient(ellipse at 12% 70%,rgba(34,211,238,.10),transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,"Vazirmatn",system-ui,sans-serif;line-height:1.9}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#c084fc 55%,#22d3ee);box-shadow:0 8px 30px #8b5cf644;color:#fff;font-size:21px}
-.nav-tag{font-size:12px;color:#d8d1f6;border:1px solid #a78bfa44;background:#a78bfa12;padding:5px 12px;border-radius:999px}
-.hero{padding:104px 0 78px;max-width:820px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d8caff;background:#a78bfa12;border:1px solid #a78bfa33;border-radius:999px;padding:6px 13px;font-size:12px}
-.dot{width:7px;height:7px;border-radius:50%;background:#67e8a5;box-shadow:0 0 12px #67e8a5}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.25;letter-spacing:-1.8px;margin:23px 0 18px;font-weight:900}h1 span{background:linear-gradient(100deg,#c4b5fd,#a78bfa 48%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:700px;margin:0 0 30px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;border-radius:13px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}.primary{background:linear-gradient(110deg,#7c3aed,#8b5cf6 55%,#0891b2);border:0;box-shadow:0 10px 28px #7c3aed33}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 90px}.card{position:relative;overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(167,139,250,.09),transparent 60%),var(--panel);box-shadow:inset 0 1px rgba(255,255,255,.035)}
-.card:nth-child(2){background:linear-gradient(145deg,rgba(34,211,238,.09),transparent 60%),var(--panel)}.card:nth-child(3){background:linear-gradient(145deg,rgba(244,114,182,.07),transparent 60%),var(--panel)}
-.ico{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#a78bfa1c;color:#c4b5fd;font-size:20px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}
-.status{display:flex;align-items:center;gap:9px;margin-top:24px;color:#c9c4d6;font-size:12px}.status .dot{width:6px;height:6px}
-footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#858095;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.hero{padding:72px 0 56px}.grid{grid-template-columns:1fr;margin-bottom:60px}.card{padding:21px}nav{height:70px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav aria-label="ناوبری اصلی">
-<a class="brand" href="/" aria-label="Magics API"><span class="mark">✦</span><span>MAGICS <span style="color:#b9a2ff">API</span></span></a>
-<span class="nav-tag">Developer Gateway</span>
-</nav>
-<main>
-<section class="hero">
-<div class="eyebrow"><span class="dot"></span> زیرساخت ارتباطی محصولات مجیک</div>
-<h1>یک درگاه، برای <span>جادوی ارتباطات.</span></h1>
-<p class="lead">به درگاه API مجیک خوش آمدید؛ نقطه اتصال سرویس‌ها، ابزارها و محصولات هوشمند Magics. این فضا برای ارائه دسترسی‌های توسعه‌دهندگان و مستندات فنی سرویس‌ها طراحی شده است.</p>
-<div class="actions">
-<a class="btn primary" href="https://magics.site" target="_blank" rel="noopener noreferrer">آشنایی با Magics <span aria-hidden="true">↗</span></a>
-<a class="btn" href="/health.php">بررسی وضعیت API <span aria-hidden="true">↗</span></a>
-</div>
-<div class="status"><span class="dot"></span> درگاه توسعه‌دهندگان مجیک <span style="opacity:.45">•</span> مستندات API به‌تدریج منتشر می‌شوند</div>
-</section>
-<section class="grid" aria-label="حوزه‌های سرویس">
-<article class="card"><div class="ico" aria-hidden="true">⌘</div><h2>یکپارچه‌سازی سرویس‌ها</h2><p>اتصال امن محصولات و ابزارهای Magics از طریق رابط‌های برنامه‌نویسی.</p></article>
-<article class="card"><div class="ico" aria-hidden="true">✧</div><h2>هوش مصنوعی</h2><p>زیرساخت ارتباطی برای قابلیت‌ها و سرویس‌های هوشمند اکوسیستم مجیک.</p></article>
-<article class="card"><div class="ico" aria-hidden="true">⛨</div><h2>امنیت و دسترسی</h2><p>طراحی دسترسی‌ها با تمرکز بر حفاظت از اطلاعات و اعتبارنامه‌های کاربران.</p></article>
-</section>
-</main>
-<footer><span>© <span id="year">2026</span> Magics. All rights reserved.</span><span>Built for a smarter connected world.</span></footer>
-</div>
-</body>
-</html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="درگاه توسعه‌دهندگان و سرویس‌های مجیک"><title>Magics API | درگاه توسعه‌دهندگان مجیک</title><link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/api-landing.css?v=2"><script src="/assets/api-landing.js?v=2" defer></script></head>
+<body><a class="skip" href="#main">رفتن به محتوا</a><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar"><div class="shell topbar-inner"><a class="brand" href="/"><img class="brand-mark" width="46" height="46" src="/assets/logo-mark.svg" alt=""><span class="brand-copy"><b dir="ltr">Magics API</b><small>درگاه توسعه‌دهندگان مجیک</small></span></a><nav class="desktop-nav" aria-label="منوی اصلی"><a href="#main">خانه</a><a href="#services">سرویس‌ها</a><a href="#example">نمونه درخواست</a><a href="https://go.magics.site/">مجیک سوپر منیجر</a></nav><div class="top-actions"><a class="mini-cta" href="/health.php">وضعیت API ↗</a><button class="theme-toggle" id="themeToggle" aria-label="تغییر تم به تیره" type="button">☾</button></div></div></header>
+<main id="main"><section class="hero"><div class="shell hero-grid"><div class="hero-copy"><div class="eyebrow"><span class="violet-dot"></span> Magics API · Developer Gateway</div><h1>سرویس‌ها را متصل کن؛<span>با مجیک توسعه بده!</span></h1><p class="hero-lead">درگاه توسعه‌دهندگان مجیک، نقطه اتصال نرم‌افزارها، ابزارها و دستگاه‌های هوشمند به اکوسیستم Magics. از یک درخواست ساده شروع کن و مسیر ساخت یک سیستم متصل را تجربه کن.</p><div class="hero-cta-row"><a class="btn btn-primary" href="/health.php"><span>بررسی وضعیت API</span><b>←</b></a><a class="btn btn-ghost" href="#example"><span class="play-dot">⌘</span> نمونه درخواست</a></div><div class="trust-row"><div><b>ارتباط استاندارد</b><span>HTTPS و JSON</span></div><div><b>توسعه ماژولار</b><span>مسیرهای مستقل API</span></div><div><b>آزمایش اتصال</b><span>Health Check</span></div></div></div>
+<div class="demo glow-card" id="example"><div class="demo-topline"><div class="demo-brand-mini"><img src="/assets/logo-mark.svg" alt="" width="40" height="40"><div><b>درگاه ارتباطی مجیک</b><small>نمونه اتصال یک کلاینت به API</small></div></div><span class="status-pill"><i></i> نمونه درخواست</span></div><div class="network" aria-label="کلاینت، درگاه مجیک و سرویس"><div class="node"><strong>⌘</strong>Client<small>App / Device</small></div><div class="node main"><img src="/assets/logo-mark.svg" alt="">Magics API<small>Gateway</small></div><div class="node"><strong>{ }</strong>Service<small>JSON response</small></div></div><div class="terminal"><div class="terminal-head"><span>GET /health.php</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div><pre><span class="comment">// Example response</span>
+{
+  <span class="key">"ok"</span>: <span class="str">true</span>,
+  <span class="key">"service"</span>: <span class="str">"magics-api"</span>,
+  <span class="key">"status"</span>: <span class="str">"online"</span>,
+  <span class="key">"version"</span>: <span class="str">"0.1.0"</span>
+}</pre><div class="terminal-footer">نمونه پاسخ؛ وضعیت لحظه‌ای نیست.</div></div><div class="demo-action"><span>پاسخ واقعی سرویس را جداگانه بررسی کن.</span><a href="/health.php">اجرای درخواست ↗</a></div></div></div></section>
+<section class="section-pad" id="services"><div class="shell"><div class="section-head"><div class="eyebrow"><span class="violet-dot"></span> سرویس‌های درگاه</div><h2>از یک اتصال، تا یک تجربه هوشمند</h2><p>مسیرهای فعلی درگاه و اصول ارتباط با سرویس‌ها.</p></div><div class="feature-grid"><article class="feature-card glow-card"><div class="feature-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3>بررسی سلامت سرویس</h3><p>پاسخ عمومی وضعیت سرویس و زمان سرور برای آزمایش اتصال.</p><a href="/health.php">مشاهده پاسخ ←</a></article><article class="feature-card glow-card"><div class="feature-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6M2 12v4M22 12v4"/></svg></div><h3>اتصال دستگاه هوشمند</h3><p>مسیر آزمایشی فقط‌خواندنی برای دریافت فرمان LED ربات آموزشی مجیک.</p><a href="/robot-command.php">مشاهده فرمان ←</a></article><article class="feature-card glow-card"><div class="feature-icon "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m8 12 3 3 5-6"/></svg></div><h3>امنیت درگاه</h3><p>دسترسی فایل‌های حساس محدود شده است. هر سرویس باید کنترل دسترسی متناسب با کاربرد خود داشته باشد.</p></article></div></div></section></main>
+<footer class="footer"><div class="shell"><span>© 2026 Magics · Developer Gateway</span><a href="https://go.magics.site/">Magic Super Manager ↗</a></div></footer></body></html>
