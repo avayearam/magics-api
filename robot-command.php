@@ -4,10 +4,9 @@ declare(strict_types=1);
 /**
  * Magics Mini Robot - command/state API
  * GET  : read current LED state (safe for ESP32 polling)
- * POST : authenticate and update LED state (web control panel only)
+ * POST : update LED state (public LED-only simulation lab)
  */
 const ROBOT_DEVICE_ID = 'magics-lab-01';
-const ROBOT_ADMIN_KEY_SHA256 = 'aa5ac5cc6ba756854e081add82420c6bde9dda1f47936bac7151ba63df3e6999';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -74,27 +73,10 @@ function robotWriteState(array $state): bool
     return true;
 }
 
-function robotIsAuthorized(): bool
-{
-    $provided = (string) ($_SERVER['HTTP_X_MAGICS_ADMIN_KEY'] ?? '');
-
-    if ($provided === '' || strlen($provided) > 256) {
-        return false;
-    }
-
-    return hash_equals(ROBOT_ADMIN_KEY_SHA256, hash('sha256', $provided));
-}
-
 $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
 if ($method === 'GET') {
     $state = robotReadState();
-
-    // Optional ESP32 heartbeat. The web panel does not set this parameter.
-    if ((string) ($_GET['source'] ?? '') === 'esp32') {
-        $state['last_seen'] = gmdate('c');
-        robotWriteState($state);
-    }
 
     robotRespond(200, [
         'ok' => true,
@@ -103,25 +85,21 @@ if ($method === 'GET') {
         'led' => $state['led'],
         'updated_at' => $state['updated_at'],
         'last_seen' => $state['last_seen'],
-        'timestamp' => $state['updated_at'] ?? gmdate('c'),
+        'timestamp' => gmdate('c'),
         'server_time' => gmdate('c'),
     ]);
 }
 
 if ($method === 'POST') {
-    if (!robotIsAuthorized()) {
-        robotRespond(401, ['ok' => false, 'error' => 'unauthorized']);
+    // Prevent ordinary cross-site browser form submissions; no authentication in this LED-only lab.
+    if (strtolower(trim(explode(';', (string) ($_SERVER['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json') {
+        robotRespond(415, ['ok' => false, 'error' => 'json_required']);
     }
-
-    $rawBody = (string) file_get_contents('php://input');
+    $rawBody = (string) file_get_contents('php://input', false, null, 0, 2048);
     $payload = json_decode($rawBody, true);
 
     if (!is_array($payload)) {
         robotRespond(400, ['ok' => false, 'error' => 'invalid_json']);
-    }
-
-    if (($payload['action'] ?? '') === 'verify') {
-        robotRespond(200, ['ok' => true, 'authenticated' => true]);
     }
 
     if (!array_key_exists('led', $payload) || !is_bool($payload['led'])) {

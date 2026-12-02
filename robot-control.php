@@ -7,8 +7,8 @@
   <meta name="description" content="پنل کنترل ربات کوچک مجیک">
   <title>Magics Robot Control</title>
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/api-landing.css?v=3">
-  <script src="/assets/api-landing.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/api-landing.css?v=4">
+  <script src="/assets/api-landing.js?v=4" defer></script>
 </head>
 <body class="robot-control-page">
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -55,37 +55,18 @@
 
         <div class="robot-led-status" id="ledStatus" data-led="off">
           <span class="robot-led-orb"><i></i></span>
-          <span class="robot-led-copy"><small>وضعیت فعلی LED</small><b id="ledStateText">خاموش</b><small id="updatedAt">هنوز فرمانی ثبت نشده</small></span>
-          <strong class="robot-state-chip" id="stateChip">OFF</strong>
+          <span class="robot-led-copy"><small>فرمان فعلی LED در سرور</small><b id="ledStateText">نامشخص</b><small id="updatedAt">هنوز فرمانی ثبت نشده</small></span>
+          <strong class="robot-state-chip" id="stateChip">--</strong>
         </div>
 
         <div class="robot-command-buttons">
           <button class="robot-command on" id="ledOnButton" type="button" disabled><span>⏻</span> روشن کردن</button>
           <button class="robot-command off" id="ledOffButton" type="button" disabled><span>⏻</span> خاموش کردن</button>
         </div>
-        <p class="robot-feedback" id="feedback" role="status" aria-live="polite">برای ارسال فرمان، ابتدا کلید مدیریت را وارد کن.</p>
+        <p class="robot-feedback" id="feedback" role="status" aria-live="polite">در حال دریافت فرمان فعلی از سرور…</p>
       </article>
 
       <aside class="robot-side">
-        <section class="robot-panel robot-auth-panel" id="authCard">
-          <div class="robot-auth-icon">⌑</div>
-          <small class="robot-kicker">SECURE ACCESS</small>
-          <h2>ورود به پنل کنترل</h2>
-          <p>برای جلوگیری از ارسال فرمان توسط افراد دیگر، کنترل ربات فقط با کلید مدیریت مجاز است.</p>
-          <form id="authForm" autocomplete="off">
-            <label for="adminKey">کلید مدیریت</label>
-            <input id="adminKey" type="password" placeholder="کلید دسترسی را وارد کن" autocomplete="off" spellcheck="false" required>
-            <button type="submit">تأیید و ورود <span>←</span></button>
-          </form>
-          <div class="robot-auth-message" id="authMessage" role="status" aria-live="polite"></div>
-          <div class="robot-auth-note">◇ کلید فقط در نشست فعلی مرورگر نگهداری می‌شود.</div>
-        </section>
-
-        <section class="robot-panel robot-session-panel" id="sessionCard" hidden>
-          <div><span class="robot-session-check">✓</span><span><b>دسترسی فعال است</b><small>پنل آماده ارسال فرمان است</small></span></div>
-          <button id="logoutButton" type="button">خروج از پنل</button>
-        </section>
-
         <section class="robot-panel robot-info-panel">
           <small class="robot-kicker">HOW IT WORKS</small>
           <h3>فرمان چطور به ربات می‌رسد؟</h3>
@@ -94,7 +75,7 @@
             <li><i>۲</i> ذخیره فرمان در Magics API</li>
             <li><i>۳</i> دریافت فرمان توسط ESP32 در Poll بعدی</li>
           </ol>
-          <div class="robot-info-foot">تغییر وضعیت از این صفحه نیازی به Deploy ندارد.</div>
+          <div class="robot-info-foot">این پنل عمومی و فقط مخصوص LED شبیه‌ساز آموزشی است. وضعیت واقعی سخت‌افزار هنوز تأیید نمی‌شود.</div>
         </section>
       </aside>
     </section>

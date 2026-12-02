@@ -100,3 +100,6 @@ html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}body{isolation:i
 .robot-control-page [hidden]{display:none!important}
 @media(max-width:760px){.robot-page-shell{padding:35px 0 20px}.robot-dashboard{grid-template-columns:1fr}.robot-hero h1{font-size:clamp(30px,8vw,42px)}.robot-hero>p{font-size:12px}.robot-main-panel{padding:17px}.robot-stage{height:185px}.robot-side{grid-template-columns:1fr}.robot-footer{font-size:8px}}
 @media(max-width:420px){.robot-panel-head h2{font-size:17px}.robot-device-tag{font-size:8px;padding:6px 7px}.robot-command-buttons{gap:8px}.robot-command{font-size:12px}.robot-footer{flex-direction:column;align-items:flex-start}}
+
+/* LED lab v4: public simulator control, single info card */
+.robot-control-page .robot-side{align-self:start}

@@ -7,31 +7,19 @@ if(themeButton){
   setTheme(saved==="dark"?"dark":"light");
   themeButton.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem("magics_api_theme",next)}catch(_){}});
 }
-const authForm=document.getElementById("authForm");
-if(!authForm)return;
 const $=id=>document.getElementById(id);
+const onButton=$("ledOnButton"),offButton=$("ledOffButton");
+if(!onButton||!offButton)return;
 const API="/robot-command.php";
-const KEY="magics_robot_admin_key";
-const apiStatus=$("apiStatus"),apiText=$("apiStatusText"),ledStatus=$("ledStatus");
-const ledText=$("ledStateText"),chip=$("stateChip"),updated=$("updatedAt");
-const feedback=$("feedback"),authCard=$("authCard"),authMessage=$("authMessage");
-const keyInput=$("adminKey"),sessionCard=$("sessionCard");
-const onButton=$("ledOnButton"),offButton=$("ledOffButton"),loginButton=authForm.querySelector("button[type=submit]");
-let adminKey="",busy=false;
-try{adminKey=sessionStorage.getItem(KEY)||""}catch(_){}
-function note(message,kind){feedback.textContent=message;feedback.dataset.kind=kind||"";}
-function apiIndicator(online,message){apiStatus.dataset.state=online?"online":"offline";apiText.textContent=message;}
-function controls(enabled){onButton.disabled=!enabled||busy;offButton.disabled=!enabled||busy;}
-function showAuth(ok){authCard.hidden=ok;sessionCard.hidden=!ok;controls(ok);}
-function dateText(value){if(!value)return "هنوز فرمانی ثبت نشده";const d=new Date(value);if(Number.isNaN(d.getTime()))return "زمان ثبت نامشخص";return new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short"}).format(d);}
-function render(data){const on=data.led===true;ledStatus.dataset.led=on?"on":"off";ledText.textContent=on?"روشن":"خاموش";chip.textContent=on?"ON":"OFF";updated.textContent=data.updated_at?"آخرین تغییر: "+dateText(data.updated_at):"هنوز فرمانی ثبت نشده";onButton.classList.toggle("is-active",on);offButton.classList.toggle("is-active",!on);}
-async function readState(){try{const r=await fetch(API+"?_="+Date.now(),{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});const d=await r.json();if(!r.ok||d.ok!==true)throw new Error(d.error||"HTTP "+r.status);apiIndicator(true,"ارتباط با Magics API برقرار است");render(d);return true;}catch(e){apiIndicator(false,"ارتباط با API برقرار نشد");note("خطا در دریافت وضعیت: "+e.message,"error");return false;}}
-async function post(payload,key){const r=await fetch(API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json",Accept:"application/json","X-Magics-Admin-Key":key},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok!==true){const e=new Error(d.error||"HTTP "+r.status);e.status=r.status;throw e;}return d;}
-async function verify(key){return post({action:"verify"},key);}
-authForm.addEventListener("submit",async event=>{event.preventDefault();const key=keyInput.value.trim();if(!key)return;loginButton.disabled=true;authMessage.textContent="در حال بررسی کلید…";try{await verify(key);adminKey=key;try{sessionStorage.setItem(KEY,key)}catch(_){}keyInput.value="";authMessage.textContent="";showAuth(true);note("ورود موفق بود؛ حالا می‌توانی LED را کنترل کنی.","success");}catch(e){adminKey="";try{sessionStorage.removeItem(KEY)}catch(_){}authMessage.textContent=e.status===401?"کلید مدیریت صحیح نیست.":"خطا در ورود: "+e.message;}finally{loginButton.disabled=false;}});
-async function setLed(value){if(!adminKey||busy)return;busy=true;controls(false);note(value?"در حال ارسال فرمان روشن شدن…":"در حال ارسال فرمان خاموش شدن…","");try{const d=await post({led:value},adminKey);render(d);note(value?"فرمان روشن شدن ثبت شد؛ ESP32 آن را در Poll بعدی دریافت می‌کند.":"فرمان خاموش شدن ثبت شد؛ ESP32 آن را در Poll بعدی دریافت می‌کند.","success");}catch(e){if(e.status===401){adminKey="";try{sessionStorage.removeItem(KEY)}catch(_){}showAuth(false);authMessage.textContent="نشست ورود منقضی شده است؛ دوباره وارد شو.";}note("فرمان ارسال نشد: "+e.message,"error");}finally{busy=false;controls(Boolean(adminKey));}}
+let busy=false, reading=false, ready=false;
+try{sessionStorage.removeItem("magics_robot_admin_key")}catch(_){}
+function note(message,kind){$("feedback").textContent=message;$("feedback").dataset.kind=kind||"";}
+function controls(){onButton.disabled=offButton.disabled=busy||!ready;}
+function apiIndicator(online){$("apiStatus").dataset.state=online?"online":"offline";$("apiStatusText").textContent=online?"ارتباط با Magics API برقرار است":"ارتباط با API برقرار نشد";}
+function render(d){if(typeof d.led!=="boolean")throw new Error("invalid_led");const on=d.led;$("ledStatus").dataset.led=on?"on":"off";$("ledStateText").textContent=on?"روشن":"خاموش";$("stateChip").textContent=on?"ON":"OFF";$("updatedAt").textContent=d.updated_at?"آخرین تغییر: "+new Date(d.updated_at).toLocaleString("fa-IR"):"هنوز فرمانی ثبت نشده";onButton.classList.toggle("is-active",on);offButton.classList.toggle("is-active",!on);}
+async function request(options){const r=await fetch(API,{cache:"no-store",...options});const d=await r.json();if(!r.ok||d.ok!==true)throw new Error(d.error||"HTTP "+r.status);return d;}
+async function readState(){if(busy||reading)return;reading=true;try{const d=await request({method:"GET"});if(!busy){render(d);apiIndicator(true);if(!ready)note("آماده ارسال فرمان","success");ready=true;}}catch(e){if(!busy){ready=false;apiIndicator(false);note("خطا در دریافت وضعیت: "+e.message,"error");}}finally{reading=false;controls();}}
+async function setLed(value){if(busy||!ready)return;busy=true;controls();note("در حال ارسال فرمان…");try{const d=await request({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({led:value})});render(d);apiIndicator(true);note("فرمان ثبت شد؛ در درخواست بعدی ESP32 دریافت می‌شود.","success");}catch(e){note("فرمان ثبت نشد: "+e.message,"error");}finally{busy=false;controls();}}
 onButton.addEventListener("click",()=>setLed(true));offButton.addEventListener("click",()=>setLed(false));
-$("logoutButton").addEventListener("click",()=>{adminKey="";try{sessionStorage.removeItem(KEY)}catch(_){}showAuth(false);note("از پنل خارج شدی.","");});
-async function init(){showAuth(false);await readState();if(adminKey){try{await verify(adminKey);showAuth(true);note("دسترسی مدیریت فعال است.","success");}catch(_){adminKey="";try{sessionStorage.removeItem(KEY)}catch(_){}showAuth(false);}}}
-init();window.setInterval(readState,3000);
+readState();setInterval(readState,3000);
 })();
